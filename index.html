@@ -1,0 +1,253 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    sans: ['Mitr', 'sans-serif'],
+                },
+                colors: {
+                    cream: '#F7FCFF',
+                    pinky: {
+                        light: '#DDF4FF',
+                        DEFAULT: '#8ED7FF',
+                        dark: '#69C6F5'
+                    },
+                    brown: {
+                        light: '#6C8AA0',
+                        DEFAULT: '#567086',
+                        dark: '#405766'
+                    }
+                },
+                boxShadow: {
+                    soft: '0 4px 20px -2px rgba(142,215,255,0.25)',
+                    card: '0 10px 25px -5px rgba(142,215,255,0.18)',
+                }
+            }
+        }
+    }
+</script>
+
+<style>
+    body {
+        background: #F4FBFF;
+        color: #567086;
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #F4FBFF;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #AEE4FF;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #86D3FF;
+    }
+
+    .modal {
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-content {
+        transition: transform 0.3s ease;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    .modal.active .modal-content {
+        transform: translateY(0) scale(1);
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-15px) rotate(5deg); }
+    }
+
+    @keyframes float-reverse {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(15px) rotate(-8deg); }
+    }
+
+    @keyframes float-slow {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50% { transform: translateY(-8px) scale(1.05); }
+    }
+
+    .animate-float {
+        animation: float 4s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+        animation: float 4s ease-in-out 2s infinite;
+    }
+
+    .animate-float-reverse {
+        animation: float-reverse 5s ease-in-out 1s infinite;
+    }
+
+    .animate-float-slow {
+        animation: float-slow 6s ease-in-out infinite;
+    }
+
+    .glass-card {
+        background: rgba(255,255,255,0.88);
+        backdrop-filter: blur(10px);
+    }
+</style>
+
+<!-- BACKGROUND -->
+<div class="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-70">
+    <div class="absolute top-[5%] left-[10%] w-12 h-12 rounded-full bg-pinky-light animate-float opacity-50"></div>
+    <div class="absolute top-[20%] right-[10%] w-10 h-10 rounded-full bg-pinky animate-float-delayed opacity-40"></div>
+    <div class="absolute top-[40%] left-[8%] w-14 h-14 rounded-full bg-pinky-light animate-float-reverse opacity-40"></div>
+    <div class="absolute top-[65%] right-[8%] w-12 h-12 rounded-full bg-pinky animate-float opacity-30"></div>
+    <div class="absolute top-[82%] left-[12%] w-10 h-10 rounded-full bg-pinky-light animate-float-slow opacity-40"></div>
+</div>
+
+<!-- HEADER -->
+<header class="bg-gradient-to-r from-pinky-light/70 to-cream pt-10 pb-8 px-6 relative rounded-b-[40px] shadow-sm z-10 border-b-4 border-white flex items-center gap-5 overflow-hidden">
+
+    <div class="shrink-0 relative group cursor-pointer hover:scale-105 transition-transform duration-300">
+        <div class="w-24 h-24 rounded-2xl border-[4px] border-white shadow-md overflow-hidden bg-white flex items-center justify-center relative z-10">
+            <img src="logo1.png"
+                 alt="Rinny Store Logo"
+                 class="w-full h-full object-cover"
+                 onerror="this.onerror=null; this.src='https://placehold.co/150x150/DDF4FF/69C6F5?text=Rinny';">
+        </div>
+
+        <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-sm border-2 border-pinky-light group-hover:rotate-12 transition-transform z-20">
+            <i data-lucide="heart" class="w-4 h-4 text-pinky-dark fill-pinky-dark"></i>
+        </div>
+    </div>
+
+    <div class="flex-1 text-left relative z-10">
+        <div class="flex items-center gap-2 mb-1 opacity-80">
+            <i data-lucide="star" class="w-4 h-4 text-pinky-dark fill-pinky-dark"></i>
+            <i data-lucide="sparkles" class="w-4 h-4 text-brown"></i>
+        </div>
+
+        <h1 class="text-[34px] leading-tight font-bold text-brown mb-2">
+            Rinny Store
+        </h1>
+
+        <p class="text-brown-light text-[11px] leading-relaxed font-medium tracking-wide bg-white inline-block px-3 py-1.5 rounded-2xl shadow-sm border border-pinky-light/40">
+            ร้านรับทำเว็บไซต์ครบวงจรนะคะ ⭐️
+        </p>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main class="px-6 py-8 space-y-12 relative z-10">
+
+    <!-- INTRO -->
+    <section class="text-center space-y-4 relative">
+
+        <h2 class="text-xl font-medium flex items-center justify-center gap-2 text-brown">
+            <i data-lucide="sparkles" class="w-5 h-5 text-pinky-dark"></i>
+            ยินดีต้อนรับสู่ Rinny Store
+        </h2>
+
+        <p class="text-sm leading-relaxed text-brown-light">
+            ร้านรับทำเว็บไซต์ครบวงจรนะคะ ⭐️ <br>
+            รับทำเว็บไซต์หลากหลายประเภท ออกแบบในโทนฟ้าพาสเทลละมุน ๆ
+            จัดวางข้อมูลให้ครบถ้วน สวยงาม พร้อมใช้งาน
+        </p>
+
+        <!-- BADGES -->
+        <div class="flex flex-wrap justify-center gap-2 pt-1">
+            <span class="text-xs bg-white border border-pinky text-brown px-3 py-1 rounded-full shadow-sm">
+                เว็บแอปพรีเมียม
+            </span>
+
+            <span class="text-xs bg-white border border-pinky text-brown px-3 py-1 rounded-full shadow-sm">
+                เว็บรับเติมเกม
+            </span>
+
+            <span class="text-xs bg-white border border-pinky text-brown px-3 py-1 rounded-full shadow-sm">
+                เว็บรับทำป้าย
+            </span>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="glass-card rounded-3xl p-6 relative shadow-card border border-white">
+
+        <div class="text-center mb-5">
+            <h2 class="text-xl font-medium flex items-center justify-center gap-2 text-brown mb-2">
+                <i data-lucide="layout-grid" class="w-5 h-5 text-pinky-dark"></i>
+                ตัวอย่างผลงาน
+            </h2>
+
+            <p class="text-xs text-brown-light">
+                คลิกที่หมวดหมู่เพื่อดูลิงก์ตัวอย่าง
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 relative z-10">
+
+            <button class="bg-white hover:bg-pinky-light/30 border-2 border-dashed border-pinky-light transition-all rounded-2xl p-4 flex items-center justify-between shadow-sm group">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 shrink-0 rounded-full bg-cream border border-pinky-light flex items-center justify-center">
+                        <i data-lucide="sun" class="w-5 h-5 text-pinky-dark"></i>
+                    </div>
+
+                    <span class="font-medium text-lg text-brown group-hover:text-pinky-dark text-left">
+                        หมวดหมู่: โทนสดใส
+                    </span>
+                </div>
+
+                <i data-lucide="chevron-right"
+                   class="w-5 h-5 text-pinky shrink-0 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-cream pt-10 pb-12 px-6 rounded-t-[40px] text-center mt-2 relative z-10 border-t-2 border-pinky-light shadow-[0_-10px_20px_-5px_rgba(142,215,255,0.2)]">
+
+    <h2 class="text-[15px] font-bold mb-6 mt-2 tracking-wider text-[#5B7C93] flex items-center justify-center gap-2 uppercase">
+        CONTACT US
+        <i data-lucide="heart" class="w-4 h-4 text-pinky-dark fill-pinky-dark"></i>
+    </h2>
+
+    <div class="flex flex-col items-center gap-3 mb-10">
+
+        <div class="flex justify-center gap-3 w-full max-w-[280px]">
+
+            <a href="#"
+               class="flex-1 bg-[#7CCFFF] text-white py-3 rounded-full text-[11px] font-bold tracking-wider hover:-translate-y-1 transition-transform shadow-md flex justify-center items-center uppercase">
+                FACEBOOK
+            </a>
+
+            <a href="#"
+               class="flex-1 bg-white border-[1.5px] border-[#9EDFFF] text-[#5D7B90] py-3 rounded-full text-[11px] font-bold tracking-wider hover:-translate-y-1 transition-transform shadow-md flex justify-center items-center uppercase">
+                LINE
+            </a>
+        </div>
+
+        <a href="#"
+           class="w-[140px] bg-[#8ED7FF] text-white py-3 rounded-full text-[11px] font-bold tracking-wider hover:-translate-y-1 transition-transform shadow-md flex justify-center items-center uppercase">
+            INSTAGRAM
+        </a>
+    </div>
+
+    <p class="text-[13px] font-medium text-brown flex items-center justify-center gap-1.5 italic">
+        ขอบคุณที่ไว้วางใจ Rinny Store
+        <i data-lucide="star" class="w-3.5 h-3.5 text-pinky-dark fill-pinky-light opacity-80"></i>
+    </p>
+</footer>
